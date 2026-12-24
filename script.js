@@ -254,3 +254,22 @@ if (year) year.textContent = new Date().getFullYear();
   window.addEventListener('scroll', () => states.forEach(reset), { passive: true });
   sync();
 })();
+
+// Arrow buttons for the sideways-scrolling project row.
+(() => {
+  const row = document.getElementById('work');
+  const prev = document.getElementById('projects-prev');
+  const next = document.getElementById('projects-next');
+  if (!row || !prev || !next) return;
+  const step = () => row.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(row).columnGap);
+  const update = () => {
+    prev.disabled = row.scrollLeft < 2;
+    next.disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 2;
+  };
+  prev.addEventListener('click', () => row.scrollBy({ left: -step() }));
+  next.addEventListener('click', () => row.scrollBy({ left: step() }));
+  row.style.scrollBehavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  row.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
