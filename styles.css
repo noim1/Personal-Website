@@ -80,3 +80,14 @@
 .scroll-controls button:disabled{opacity:.3;cursor:default}
 @media(max-width:900px){.projects{grid-auto-columns:calc((100% - 40px)/2.2)}}
 @media(max-width:640px){.projects{grid-auto-columns:85%;gap:20px;padding:25px 6px 30px;margin-bottom:10px}}
+
+/* Bigger tap targets; underlines stay where they were. */
+:is(.site-header nav a,.header-email,.contact a,footer>a){position:relative}
+:is(.site-header nav a,.header-email,.contact a,footer>a)::before{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:44px;transform:translateY(-50%)}
+footer>a::before{width:44px;left:50%;right:auto;transform:translate(-50%,-50%)}
+.project details{padding-top:0}.project summary{min-height:44px;align-items:center}.project details p{padding-top:0}
+.inline-link{padding-top:20px;min-height:44px}.hero .inline-link{margin-top:6px}
+.card-links{display:flex;gap:28px;margin-top:2px}
+/* Shorter opening so project pictures show on the first screen. */
+.hero{min-height:clamp(400px,calc(100svh - 380px),560px);padding:48px 0 70px}
+@media(max-width:640px){.hero{min-height:0;padding:36px 0 150px}}
